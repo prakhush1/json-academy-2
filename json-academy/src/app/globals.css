@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-bg text-ink font-sans text-sm min-h-screen; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-borderHover; }
+}
+
+@layer components {
+
+  /* ── Buttons ── */
+  .btn { @apply inline-flex items-center gap-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer select-none border shadow-btn; }
+  .btn-primary   { @apply btn bg-ink text-white border-ink px-3.5 py-1.5 hover:bg-inkSub active:scale-95; }
+  .btn-secondary { @apply btn bg-surface text-inkSub border-border px-3 py-1.5 hover:bg-bg hover:text-ink hover:border-borderHover active:scale-95; }
+  .btn-success   { @apply btn bg-emerald-50 text-emerald-700 border-emerald-200 px-3 py-1.5 hover:bg-emerald-100 active:scale-95; }
+  .btn-ghost     { @apply btn bg-transparent text-inkMuted border-transparent px-2.5 py-1.5 hover:bg-bg hover:text-ink active:scale-95 shadow-none; }
+  .btn-danger    { @apply btn bg-red-50 text-red-600 border-red-200 px-3 py-1.5 hover:bg-red-100 active:scale-95; }
+
+  /* ── Panel ── */
+  .panel { @apply bg-surface border border-border rounded-xl shadow-panel flex flex-col overflow-hidden; }
+  .panel-header {
+    @apply flex items-center gap-2 px-4 py-2.5 border-b border-border text-xs font-semibold text-inkSub flex-shrink-0;
+    background: linear-gradient(to bottom, #fafafa, #f7f7f8);
+  }
+
+  /* ── Toolbar ── */
+  .toolbar { @apply flex items-center gap-1.5 px-4 py-2 bg-surface border-b border-border flex-wrap flex-shrink-0; }
+  .divider { @apply w-px h-5 bg-border mx-1 flex-shrink-0; }
+
+  /* ── Inputs ── */
+  .select-ctrl {
+    @apply bg-bg border border-border rounded-lg px-2.5 py-1.5 text-xs text-inkSub outline-none
+           hover:border-borderHover focus:border-ink focus:bg-surface cursor-pointer transition-all;
+  }
+  .editor {
+    @apply flex-1 w-full bg-transparent border-none outline-none resize-none font-mono text-xs text-ink
+           leading-relaxed p-4 min-h-0;
+    caret-color: #3f3f46;
+  }
+  .editor::placeholder { color: #a1a1aa; }
+
+  /* ── Syntax colours (Graphite Pro — muted, IDE-quality) ── */
+  .sk { color: #2563eb; font-weight: 500; }
+  .ss { color: #16a34a; }
+  .sn { color: #d97706; }
+  .sb { color: #7c3aed; }
+  .sl { color: #71717a; font-style: italic; }
+
+  /* ── Line numbers ── */
+  .ln {
+    @apply select-none text-inkFaint text-right font-mono text-[11px] leading-relaxed pr-3 pt-4
+           flex-shrink-0 border-r border-border;
+    min-width: 3rem;
+    background: linear-gradient(to right, #fafafa, #f7f7f8);
+  }
+
+  /* ── Status bar ── */
+  .statusbar {
+    @apply flex items-center gap-4 px-4 py-1.5 border-t border-border text-[11px] text-inkFaint flex-shrink-0;
+    background: linear-gradient(to top, #fafafa, #f7f7f8);
+  }
+
+  /* ── Nav item ── */
+  .navitem {
+    @apply flex items-center gap-2.5 w-full px-3 py-1.5 rounded-lg text-xs font-medium text-inkMuted
+           transition-all duration-150 cursor-pointer hover:bg-bg hover:text-ink border border-transparent;
+  }
+  .navitem.active {
+    @apply bg-ink text-white border-ink font-semibold shadow-btn;
+  }
+
+  /* ── Section label ── */
+  .sec-label { @apply text-[9px] font-bold text-inkFaint uppercase tracking-widest px-3 py-1.5 mt-1; }
+
+  /* ── kbd ── */
+  .kbd { @apply bg-bg border border-border rounded px-1.5 py-0.5 font-mono text-[10px] text-inkMuted shadow-btn; }
+}
